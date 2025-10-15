@@ -1,0 +1,81 @@
+*
+<div style="background-image:url('assets/bimg.jpeg');
+background-size: cover;
+background-repeat: no-repeat;
+background-color: #f7bbd1;
+min-height: 100vh;">
+
+<div class="container">
+  <h2>🎂 Cake Cart</h2>
+
+  <!-- Cake Entry Form -->
+  <form (ngSubmit)="addCakeToCart()" #cakeForm="ngForm">
+    <div>
+      <label>Email ID:</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="cake.email"
+        required
+      />
+    </div>
+
+    <div>
+      <label>Cake Name:</label>
+      <input
+        type="text"
+        name="productName"
+        [(ngModel)]="cake.productName"
+        required
+      />
+    </div>
+
+    <div>
+      <label>Price:</label>
+      <input
+        type="number"
+        name="price"
+        [(ngModel)]="cake.price"
+        required
+      />
+    </div>
+
+    <div>
+      <label>Quantity:</label>
+      <input
+        type="number"
+        name="quantity"
+        [(ngModel)]="cake.quantity"
+        required
+      />
+    </div>
+
+    <button type="submit">Add to Cart</button>
+  </form>
+
+  <hr />
+
+  <!-- Cake Cart Table -->
+  <h3>🛒 Your Cake Cart</h3>
+  <table *ngIf="cakeCart.length > 0" border="1">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Cake Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cakeCart">
+        <td>{{ item.email }}</td>
+        <td>{{ item.productName }}</td>
+        <td>{{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.price * item.quantity }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
